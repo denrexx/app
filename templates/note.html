@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Заметка {{ note.id }}</title>
+</head>
+<body>
+    <p><a href="{{ url_for('index') }}">К списку заметок</a></p>
+    <h1>Заметка {{ note.id }}</h1>
+    <p>Лайков: {{ note.likes }}</p>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <form method="post">
+        <input type="hidden" name="token" value="{{ token }}">
+        <p><label>Автор <input name="author" value="{{ note.author }}" required></label></p>
+        <p><label>Текст <textarea name="text" required>{{ note.text }}</textarea></label></p>
+        <button>Сохранить</button>
+    </form>
+    <form method="post" action="{{ url_for('like_note', note_id=note.id) }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <button>Лайк</button>
+    </form>
+    <form method="post" action="{{ url_for('remove_note', note_id=note.id) }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <button>Удалить</button>
+    </form>
+</body>
+</html>

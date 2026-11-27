@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Гостевая книга</title>
+</head>
+<body>
+    <h1>Гостевая книга</h1>
+    <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <button>Выйти</button>
+    </form>
+
+    <h2>Новая заметка</h2>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('create_note') }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <p><label>Автор <input name="author" required></label></p>
+        <p><label>Текст <textarea name="text" required></textarea></label></p>
+        <button>Добавить</button>
+    </form>
+
+    <h2>Заметки</h2>
+    <ul>
+        {% for n in notes %}
+            <li><a href="{{ url_for('note_page', note_id=n.id) }}">{{ n.author }} — {{ n.text }}</a> (лайков: {{ n.likes }})</li>
+        {% else %}
+            <li>Заметок пока нет</li>
+        {% endfor %}
+    </ul>
+    {% if page > 1 %}<a href="{{ url_for('index', page=page-1) }}">Назад</a>{% endif %}
+    {% if more %}<a href="{{ url_for('index', page=page+1) }}">Дальше</a>{% endif %}
+</body>
+</html>
